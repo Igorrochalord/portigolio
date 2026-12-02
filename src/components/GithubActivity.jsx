@@ -13,13 +13,13 @@ import {
 } from "recharts";
 import { useContent } from "../content.js";
 
-const EMERALD = "#34d399";
-const ROSE = "#fb7185";
-const AMBER = "#fbbf24";
+const EMERALD = "#7fbf9a";
+const ROSE = "#d48f8f";
+const AMBER = "#d6b46c";
 
 const tooltipStyle = {
-  background: "#0a0f1e",
-  border: "1px solid rgba(34,211,238,0.3)",
+  background: "#1b2027",
+  border: "1px solid rgba(255,255,255,0.1)",
   borderRadius: 8,
   color: "#e2e8f0",
   fontSize: 12,
@@ -41,7 +41,7 @@ function relativeTime(iso, t) {
   return t.daysAgo(days);
 }
 
-export default function GithubActivity() {
+export default function GithubActivity({ embedded = false }) {
   const { githubRepo, links, ui } = useContent();
   const t = ui.github;
   const [runs, setRuns] = useState(null);
@@ -80,32 +80,60 @@ export default function GithubActivity() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [githubRepo.owner, githubRepo.name, githubRepo.workflow]);
 
+  // embedded: usado dentro do Laboratório, sem moldura de seção nem título próprio.
+  const Outer = embedded ? "div" : "section";
+  const liveBadge = (
+    <span className="flex items-center gap-1 text-[11px] text-emerald-300/90 px-2 py-0.5 rounded-full border border-emerald-300/25 bg-emerald-300/5">
+      <RefreshCw size={10} />
+      {t.liveBadge}
+    </span>
+  );
+  const githubLink = (
+    <a
+      href={`https://github.com/${githubRepo.owner}/${githubRepo.name}/actions`}
+      target="_blank"
+      rel="noreferrer"
+      className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-accent-300 transition-colors"
+    >
+      <GitBranch size={14} /> {t.viewOnGithub} <ExternalLink size={12} />
+    </a>
+  );
+
   return (
-    <section id="deploys" className="px-6 py-24 bg-black/20">
-      <div className="max-w-5xl mx-auto">
+    <Outer {...(embedded ? {} : { id: "deploys", className: "px-6 py-24 border-t border-white/[0.05]" })}>
+      <div className={embedded ? "" : "max-w-5xl mx-auto"}>
+        {embedded ? (
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+            {liveBadge}
+            {githubLink}
+          </div>
+        ) : (
+        <>
         <div className="flex items-center gap-2 mb-2">
-          <p className="font-mono text-cyan-400 text-sm tracking-widest">{t.eyebrow}</p>
+          <p className="font-mono text-accent-400 text-xs tracking-[0.2em]">{t.eyebrow}</p>
           <span className="flex items-center gap-1 text-[11px] text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-400/30 bg-emerald-400/5">
             <RefreshCw size={10} />
             {t.liveBadge}
           </span>
         </div>
         <div className="flex flex-wrap items-end justify-between gap-3 mb-10">
-          <h2 className="text-3xl md:text-4xl font-bold text-white">{t.heading}</h2>
+          <h2 className="text-3xl md:text-4xl font-semibold text-slate-100">{t.heading}</h2>
           <a
             href={`https://github.com/${githubRepo.owner}/${githubRepo.name}/actions`}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-cyan-400 transition-colors"
+            className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-accent-400 transition-colors"
           >
             <GitBranch size={14} /> {t.viewOnGithub} <ExternalLink size={12} />
           </a>
         </div>
+        </>
+        )}
 
         {error && (
           <p className="text-slate-500 text-sm">
             {t.errorPrefix}{" "}
-            <a href={links.github} target="_blank" rel="noreferrer" className="text-cyan-400 underline">
+            <a href={links.github} target="_blank" rel="noreferrer" className="text-accent-400 underline">
               github.com/{githubRepo.owner}/{githubRepo.name}
             </a>
             .
@@ -117,8 +145,7 @@ export default function GithubActivity() {
         {!error && runs && runs.length > 0 && (
           <motion.div
             initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="glass rounded-2xl p-6"
           >
@@ -156,7 +183,7 @@ export default function GithubActivity() {
                     className="flex items-center gap-3 py-3 text-sm hover:bg-white/[0.02] px-2 -mx-2 rounded-lg transition-colors"
                   >
                     {r.status !== "completed" ? (
-                      <Clock size={16} className="text-amber-400 shrink-0" />
+                      <Clock size={16} className="text-amber-300 shrink-0" />
                     ) : r.conclusion === "success" ? (
                       <CircleCheck size={16} className="text-emerald-400 shrink-0" />
                     ) : (
@@ -173,6 +200,6 @@ export default function GithubActivity() {
           </motion.div>
         )}
       </div>
-    </section>
+    </Outer>
   );
 }

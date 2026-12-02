@@ -5,42 +5,31 @@ import ImpactCases from "./components/ImpactCases.jsx";
 import Skills from "./components/Skills.jsx";
 import Projects from "./components/Projects.jsx";
 import Timeline from "./components/Timeline.jsx";
-import EngineeringMetrics from "./components/EngineeringMetrics.jsx";
 import Testimonials from "./components/Testimonials.jsx";
 import Contact from "./components/Contact.jsx";
 import Dedication from "./components/Dedication.jsx";
+import Services from "./components/Services.jsx";
 
-// Carregados sob demanda: essas três seções concentram o uso do recharts (biblioteca pesada),
-// então ficam num chunk separado em vez de inflar o bundle inicial.
-const Dashboard = lazy(() => import("./components/Dashboard.jsx"));
-const AutomationScale = lazy(() => import("./components/AutomationScale.jsx"));
-const GithubActivity = lazy(() => import("./components/GithubActivity.jsx"));
+// Carregado sob demanda: usa o recharts (pesado), que fica fora do bundle inicial.
+const TrendsLab = lazy(() => import("./components/TrendsLab.jsx"));
 
-function SectionFallback({ minHeight }) {
-  return <div className={`animate-pulse bg-white/[0.02]`} style={{ minHeight }} />;
-}
-
+// Seções removidas do layout para deixar a página mais enxuta (arquivos mantidos em components/):
+// Dashboard, AutomationScale, GithubActivity e EngineeringMetrics.
 export default function App() {
   return (
     <div className="min-h-screen">
       <Navbar />
       <Hero />
-      <Suspense fallback={<SectionFallback minHeight="480px" />}>
-        <Dashboard />
-      </Suspense>
-      <ImpactCases />
-      <Suspense fallback={<SectionFallback minHeight="560px" />}>
-        <AutomationScale />
-      </Suspense>
-      <Suspense fallback={<SectionFallback minHeight="420px" />}>
-        <GithubActivity />
-      </Suspense>
-      <Skills />
+      <Services />
       <Projects />
+      <ImpactCases />
+      <Skills />
       <Timeline />
-      <EngineeringMetrics />
       <Testimonials />
       <Contact />
+      <Suspense fallback={<div style={{ minHeight: 600 }} />}>
+        <TrendsLab />
+      </Suspense>
       <Dedication />
     </div>
   );

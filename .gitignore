@@ -3,3 +3,6 @@ dist
 .env
 .env.local
 *.log
+
+# Gerado pelo scripts/scrape_trends.py no deploy (GitHub Actions)
+public/data/trends.json

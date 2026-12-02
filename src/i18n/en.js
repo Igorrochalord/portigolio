@@ -3,8 +3,10 @@
 export default {
   ui: {
     nav: {
+      servicos: "Services",
       impacto: "Impact",
       automacao: "Automation",
+      laboratorio: "Lab",
       skills: "Skills",
       projetos: "Projects",
       trajetoria: "Timeline",
@@ -13,7 +15,10 @@ export default {
       cv: "Resume",
     },
     hero: {
-      available: "AVAILABLE FOR NEW CHALLENGES",
+      available: "Open to freelance projects",
+      hireMe: "Get in touch",
+      viewServices: "See services",
+      nowLabel: "Currently",
       viewProjects: "View projects",
       downloadCV: "Download Resume",
       systemDashboard: "System Dashboard",
@@ -25,6 +30,64 @@ export default {
       cloudCost: { title: "Cloud Cost Savings", legendSavings: "Savings", legendCurrent: "Current cost" },
       deployTime: { title: "Deploy Time (min)" },
       automations: { title: "Active Automations" },
+    },
+    services: {
+      eyebrow: "SERVICES",
+      heading: "How I can help your project",
+      subheading:
+        "I work with companies, startups and data teams that need to turn an idea into software or ship a system to production safely — from backend to infrastructure.",
+      ctaTitle: "Have a project in mind?",
+      ctaText: "Tell me what you need. I'll reply with a no-strings proposal covering scope, timeline and price.",
+      ctaButton: "Request a quote",
+    },
+    lab: {
+      eyebrow: "LAB",
+      title: "Code that's actually running",
+      intro:
+        "Small live demos of what I do every day: real-time API consumption, automated data collection and continuous deployment.",
+      economy: {
+        title: "Live economy",
+        subtitle: "Exchange rates fetched straight from your browser and refreshed every minute, plus official indicators from Brazil's Central Bank.",
+        loading: "Connecting to live rates…",
+        updatedAt: (time) => `Updated at ${time}`,
+        refreshNote: "refreshes every 60 s",
+        unavailable: "Couldn't load exchange rates right now. Please try again shortly.",
+        pairs: { USDBRL: "US Dollar", EURBRL: "Euro", BTCBRL: "Bitcoin" },
+        range: (low, high) => `low ${low} · high ${high} (today)`,
+        last30: "last 30 days",
+        indicators: { selic: "Selic (target)", cdi: "CDI (annual)", ipca: "IPCA inflation (12 mo.)" },
+        refDate: (d) => `ref. ${d}`,
+        sources: "Sources: AwesomeAPI (exchange rates) and Banco Central do Brasil — SGS API (indicators).",
+      },
+      heading: "News scraper",
+      subheading:
+        "Every 3 hours, a Python bot on GitHub Actions collects headlines from Brazil's main newspapers and trending Google searches, then finds the stories several outlets are covering at the same time.",
+      viewCode: "View the code",
+      viewRuns: "Runs",
+      loading: "Loading the latest run…",
+      unavailable: "The data isn't available yet. It's collected automatically on every site deploy.",
+      lastRun: "Last run",
+      headlinesCount: (n) => `${n} headlines`,
+      sourcesOk: (ok, total) => `${ok}/${total} sources OK`,
+      duration: (ms) => `collected in ${(ms / 1000).toFixed(1)} s`,
+      topicsTitle: "Trending topics in the news",
+      topicsCaption: "Terms covered by the most outlets at once (axis = number of newspapers)",
+      topicTooltip: (outlets, total) => `${outlets} outlets · ${total} headlines`,
+      clickHint: "Click a bar to see the headlines.",
+      googleTitle: "Trending on Google",
+      googleCaption: "Google Trends — Brazil, approximate searches",
+      googleUnavailable: "Google Trends didn't respond in this run.",
+      searchTitle: "Try the scraper",
+      searchCaption: "Type a topic and see which Brazilian newspapers are covering it right now (headlines are in Portuguese).",
+      searchPlaceholder: "e.g. Lula, inflação, Copa…",
+      resultsSummary: (n, sources, q) =>
+        n === 0 ? `No headlines about “${q}” in the latest run.` : `${n} headline${n > 1 ? "s" : ""} about “${q}” across ${sources} outlet${sources > 1 ? "s" : ""}.`,
+      disclaimer:
+        "Data collected from each outlet's public RSS feed and from Google Trends. Headlines and links belong to their respective publishers.",
+      justNow: "just now",
+      minutesAgo: (n) => `${n} min ago`,
+      hoursAgo: (n) => `${n}h ago`,
+      daysAgo: (n) => `${n}d ago`,
     },
     impact: {
       eyebrow: "PROFESSIONAL IMPACT",
@@ -51,6 +114,7 @@ export default {
       eyebrow: "DEPLOY ACTIVITY",
       liveBadge: "LIVE — via GitHub API",
       heading: "This site is CI/CD too",
+      subtitle: "Every push and every scheduled collection goes through a GitHub Actions pipeline. These are the latest deploys, read live from the GitHub API.",
       viewOnGithub: "View on GitHub",
       errorPrefix: "Couldn't load live data right now. Check it directly at",
       loading: "Loading GitHub activity…",
@@ -63,16 +127,16 @@ export default {
       daysAgo: (n) => `${n}d ago`,
     },
     skills: {
-      eyebrow: "BACKEND & DEVOPS STACK",
-      heading: "Skills Dashboard",
+      eyebrow: "STACK",
+      heading: "Tools I use every day",
     },
     projects: {
       eyebrow: "PROJECTS",
-      heading: "Products I built at Poder360",
+      heading: "Featured projects",
       subheading:
-        "Public-data systems in production, from backend data collection to real-time streaming — each with the real result it delivered.",
-      personalHeading: "Personal projects",
-      personalSubheading: "Built outside work hours, without production-scale metrics.",
+        "From Machine Learning platforms on HPC for the oil & gas industry to real-time public-data systems.",
+      personalHeading: "Own products and side projects",
+      personalSubheading: "Products I build end to end — from design to infrastructure — outside my main job.",
     },
     timeline: {
       eyebrow: "CAREER PATH",
@@ -90,8 +154,9 @@ export default {
     },
     contact: {
       eyebrow: "LET'S TALK",
-      heading: "Backend / DevOps",
-      subheading: (name, role, location) => `${name} — ${role}, ${location}. Let's talk about the next challenge.`,
+      heading: "Let's build something together",
+      subheading: () =>
+        "APIs, automations, data pipelines or cloud infrastructure: message me on WhatsApp or by email and let's talk about your project.",
       whatsapp: "WhatsApp",
       email: "Email",
       linkedin: "LinkedIn",
@@ -114,12 +179,73 @@ export default {
 
   profile: {
     name: "Igor Cabral Rocha",
-    role: "Backend Developer Python | DevOps",
-    location: "Brasília, Brazil",
-    tagline: "Building scalable, automated, and resilient systems.",
+    role: "Python Software Engineer · Backend, MLOps & Cloud",
+    location: "Brasília, Brazil · Remote",
+    tagline: "I build backends, automations and data platforms that run reliably in production.",
     summary:
-      "Python is my strongest skill — I use it to build backends, automations, and data pipelines, backed by Docker, CI/CD, and Cloud to ship everything to production reliably.",
+      "Today I develop Machine Learning and simulation platforms on HPC and cloud for R&D with Petrobras at ICA/PUC-Rio. Before that, I shipped Poder360's real-time data systems to production.",
   },
+
+  current: {
+    role: "Software Engineer · Specialist I",
+    org: "ICA / PUC-Rio — R&D with Petrobras",
+  },
+
+  services: [
+    {
+      icon: "server",
+      title: "Python APIs and backends",
+      description: "Custom systems with FastAPI or Django, well documented and ready to grow.",
+      items: [
+        "REST APIs with FastAPI / Django REST Framework",
+        "PostgreSQL, Oracle or MongoDB databases",
+        "Enterprise login: SSO, OAuth2/OIDC and JWT",
+        "Tests, documentation and clean code practices",
+      ],
+    },
+    {
+      icon: "brain",
+      title: "MLOps and data platforms",
+      description: "Infrastructure for data scientists to train, track and run models.",
+      items: [
+        "Experiment tracking with MLflow",
+        "Execution on HPC clusters (Slurm) or in the cloud (SageMaker)",
+        "Python SDKs for data teams",
+        "Pipelines with pandas, Databricks and S3",
+      ],
+    },
+    {
+      icon: "workflow",
+      title: "Automation and data collection",
+      description: "Bots that fetch, clean and deliver data automatically, with no manual work.",
+      items: [
+        "Resilient web scraping (Scrapy, Selenium, APIs)",
+        "Scheduled jobs and alerts by email or Telegram",
+        "Integrations between systems and spreadsheets",
+        "Dashboards with always-fresh data",
+      ],
+    },
+    {
+      icon: "cloud",
+      title: "Cloud, Docker and CI/CD",
+      description: "I get your application online with automated, secure deploys and costs under control.",
+      items: [
+        "Containerization with Docker",
+        "CI/CD pipelines (GitHub Actions, GitLab, Sonar)",
+        "AWS, Azure and GCP with least-privilege permissions",
+        "Lower cloud costs and faster deploys",
+      ],
+    },
+  ],
+
+  skillGroups: [
+    { title: "Languages", items: ["Python", "Rust", "Go", "TypeScript", "SQL", "PHP"] },
+    { title: "Backend & APIs", items: ["FastAPI", "Django / DRF", "Flask", "SQLModel", "gRPC", "Celery", "React", "Tauri"] },
+    { title: "Data & ML", items: ["MLflow", "pandas", "Databricks", "NetworkX", "DEAP", "Scrapy", "Selenium"] },
+    { title: "Databases", items: ["PostgreSQL", "Oracle", "MongoDB", "Redis", "SQLite", "BigQuery"] },
+    { title: "Cloud & Infra", items: ["AWS", "Azure", "GCP", "Magalu Cloud", "Terraform", "Docker", "Kubernetes", "Nginx", "Slurm / HPC", "Singularity"] },
+    { title: "Security & Quality", items: ["OAuth2 / OIDC", "JWT", "IAM", "GitHub Actions", "GitLab CI", "SonarQube", "Sphinx"] },
+  ],
 
   links: {
     linkedin: "https://www.linkedin.com/in/igor-rocha-0bb14521a/?locale=en-US",
@@ -164,10 +290,10 @@ export default {
     "Source: Brazilian Ministry of Health — Epidemiological Bulletin No. 4/2024 (Mortality Information System/DATASUS, 2021 data).",
 
   heroMetrics: [
-    { label: "Uptime", value: "99.9%", icon: "server" },
-    { label: "Cloud Saving", value: "-35%", icon: "cloud" },
-    { label: "Deploy Time", value: "-70%", icon: "cpu" },
-    { label: "Automation", value: "+150", icon: "bot" },
+    { label: "production uptime", value: "99.9%" },
+    { label: "deploy time", value: "-70%" },
+    { label: "automations shipped", value: "150+" },
+    { label: "cloud cost", value: "-35%" },
   ],
 
   cloudCostData: [
@@ -202,9 +328,21 @@ export default {
 
   cases: [
     {
+      company: "ICA / PUC-Rio",
+      title: "ML and simulation platforms for offshore R&D with Petrobras",
+      period: "2026–present",
+      stack: ["Python", "FastAPI", "Django", "MLflow", "Slurm", "AWS", "Azure"],
+      metrics: [
+        { label: "Execution", value: "HPC + cloud" },
+        { label: "Deploy environments", value: "DEV → PROD" },
+        { label: "Systems maintained", value: "3" },
+        { label: "Authentication", value: "SSO / JWT" },
+      ],
+    },
+    {
       company: "Poder360",
       title: "Real-Time Election Coverage + Public Data Automation",
-      period: "2024–present",
+      period: "2024–2026",
       stack: ["Go", "Python", "Terraform", "Docker", "GCP"],
       metrics: [
         { label: "Uptime", value: "99.9%" },
@@ -236,6 +374,47 @@ export default {
   ],
 
   projects: [
+    {
+      name: "Big Anchoring ML Module",
+      company: "ICA / PUC-Rio · Petrobras",
+      icon: "brain",
+      tagline: "An API that brings Machine Learning and simulation to the HPC cluster",
+      stack: ["FastAPI", "Slurm", "Singularity", "MLflow", "PostgreSQL", "Oracle", "SQLModel"],
+      bullets: [
+        "Submits ML and simulation jobs to the HPC cluster (Slurm/Singularity)",
+        "Experiment and model tracking with MLflow",
+        "Persistence in PostgreSQL and Oracle via SQLModel",
+        "JWT authentication integrated with corporate access control",
+      ],
+      link: "#",
+    },
+    {
+      name: "Python SDK for Data Scientists",
+      company: "ICA / PUC-Rio · Petrobras",
+      icon: "package",
+      tagline: "A library to run jobs on HPC or in the cloud with a few lines of code",
+      stack: ["Python", "gRPC", "AWS", "Azure", "Sphinx", "Jupyter Book"],
+      bullets: [
+        "Submits, tracks and cancels jobs on-premises and in the cloud (AWS/Azure)",
+        "Data streaming over gRPC",
+        "Full documentation with Sphinx and Jupyter Book",
+      ],
+      link: "#",
+    },
+    {
+      name: "SAFE",
+      company: "ICA / PUC-Rio · Petrobras",
+      icon: "flame",
+      tagline: "Calculating and optimizing firefighting systems on FPSOs",
+      stack: ["Django", "DRF", "NetworkX", "DEAP", "Databricks", "S3", "Authlib"],
+      bullets: [
+        "Automates the water and foam demand calculation for firefighting",
+        "Optimizes fire-line layout with graphs (NetworkX) and genetic algorithms (DEAP)",
+        "Integration with Databricks and S3",
+        "SSO with OAuth2/OIDC, server-side token refresh and periodic permission revalidation",
+      ],
+      link: "#",
+    },
     {
       name: "Políticos Coleta 2026",
       icon: "vote",
@@ -346,6 +525,38 @@ export default {
 
   personalProjects: [
     {
+      name: "Núcleo ERP",
+      icon: "receipt",
+      status: "Active development",
+      tagline: "Installable ERP for small businesses — works with or without internet",
+      stack: ["Rust", "Tauri v2", "React 19", "TypeScript", "SQLite", "GitHub Actions"],
+      bullets: [
+        "Sales, stock, finance (payables, OFX statements, cash flow, income statement) and service orders",
+        "Data stays on the company's computer with automatic daily backups — no server, no cloud subscription",
+        "Rust core with 70 automated tests and versioned SQLite migrations",
+        "CI builds Windows (.exe/.msi) and Linux (AppImage/.deb/.rpm) installers on every release",
+      ],
+      link: "https://github.com/Igorrochalord/Esteio",
+      links: [
+        { label: "Download", href: "https://github.com/Igorrochalord/Esteio/releases/latest" },
+        { label: "Repository", href: "https://github.com/Igorrochalord/Esteio" },
+      ],
+    },
+    {
+      name: "FurHub",
+      icon: "paw",
+      status: "In development",
+      tagline: "SaaS for event discovery and convention management in the furry fandom",
+      stack: ["Python", "FastAPI", "React", "PostgreSQL", "Redis", "Docker", "Leaflet"],
+      bullets: [
+        "Public event listings with an interactive map and nearby search",
+        "Registration, ticketing, badges and QR-based check-in",
+        "Volunteer, Artist Alley and dealer management",
+        "Creator, architect and lead developer (backend, infra and product)",
+      ],
+      link: "#",
+    },
+    {
       name: "BotEconomy",
       icon: "bot",
       tagline: "Financial analysis and stock monitoring Telegram bot",
@@ -368,6 +579,14 @@ export default {
         "Executive PDF reports and automatic financial-independence goal calculation",
       ],
       period: "Dec 2025 – Feb 2026",
+      link: "#",
+    },
+    {
+      name: "Document Manager",
+      icon: "file",
+      tagline: "Web app with authentication and secure document storage",
+      stack: ["Flask", "MongoDB", "Docker Compose"],
+      bullets: ["Containerized infrastructure", "Role-based access control"],
       link: "#",
     },
   ],
@@ -411,14 +630,21 @@ export default {
       company: "Demander",
       detail: "Laravel, legacy refactor, i18n",
       color: "#7c3aed",
-      textColor: "#7c3aed",
+      textColor: "#a58be0",
     },
     {
-      year: "2024–present",
+      year: "2024–2026",
       company: "Poder360",
       detail: "Backend, DevOps, Cloud",
       color: "#fb5303",
-      textColor: "#fb5303",
+      textColor: "#f08a5d",
+    },
+    {
+      year: "2026–present",
+      company: "ICA / PUC-Rio",
+      detail: "Software Engineer — ML, HPC and Cloud for R&D with Petrobras",
+      color: "#6aab9a",
+      textColor: "#86c2b2",
     },
   ],
 

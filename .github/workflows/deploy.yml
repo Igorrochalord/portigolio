@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Recoleta as notícias do "Laboratório" e republica o site a cada 3 horas (horário UTC).
+  schedule:
+    - cron: "17 */3 * * *"
 
 permissions:
   contents: read
@@ -23,6 +26,12 @@ jobs:
         with:
           node-version: 20
           cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Só biblioteca padrão: nada para instalar. Se as fontes falharem, o build segue sem os dados.
+      - name: Coletar tendências (Laboratório)
+        run: python scripts/scrape_trends.py
       - run: npm ci
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3

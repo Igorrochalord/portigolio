@@ -15,13 +15,13 @@ import {
 } from "recharts";
 import { useContent } from "../content.js";
 
-const CYAN = "#22d3ee";
-const CYAN_DIM = "#0e7490";
+const CYAN = "#86c2b2";
+const CYAN_DIM = "#4f8e7e";
 const GRID = "rgba(255,255,255,0.06)";
 
 const tooltipStyle = {
-  background: "#0a0f1e",
-  border: "1px solid rgba(34,211,238,0.3)",
+  background: "#1b2027",
+  border: "1px solid rgba(255,255,255,0.1)",
   borderRadius: 8,
   color: "#e2e8f0",
   fontSize: 12,
@@ -39,7 +39,7 @@ function Panel({ title, badge, children, delay }) {
       <div className="flex items-center justify-between mb-4">
         <h3 className="font-semibold text-white/90">{title}</h3>
         {badge && (
-          <span className="text-xs px-2 py-1 rounded-md bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+          <span className="text-xs px-2 py-1 rounded-md bg-accent-500/10 text-accent-400 border border-accent-500/20">
             {badge}
           </span>
         )}
@@ -54,10 +54,10 @@ export default function Dashboard() {
   const t = ui.dashboard;
 
   return (
-    <section id="dashboard" className="px-6 py-24">
+    <section id="dashboard" className="px-6 py-24 border-t border-white/[0.05]">
       <div className="max-w-6xl mx-auto">
-        <p className="font-mono text-cyan-400 text-sm mb-2 tracking-widest">{t.eyebrow}</p>
-        <h2 className="text-3xl md:text-4xl font-bold text-white mb-10">{t.heading}</h2>
+        <p className="font-mono text-accent-400 text-xs mb-3 tracking-[0.2em]">{t.eyebrow}</p>
+        <h2 className="text-3xl md:text-4xl font-semibold text-slate-100 mb-10">{t.heading}</h2>
 
         <div className="grid md:grid-cols-3 gap-6">
           <Panel title={t.cloudCost.title} badge="-35%" delay={0}>
@@ -82,7 +82,7 @@ export default function Dashboard() {
             </div>
             <div className="flex justify-center gap-4 text-xs text-slate-400 mt-2">
               <span className="flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-cyan-400" /> {t.cloudCost.legendSavings}
+                <span className="w-2 h-2 rounded-full bg-accent-400" /> {t.cloudCost.legendSavings}
               </span>
               <span className="flex items-center gap-1">
                 <span className="w-2 h-2 rounded-full bg-white/20" /> {t.cloudCost.legendCurrent}

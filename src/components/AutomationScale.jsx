@@ -13,12 +13,12 @@ import {
 } from "recharts";
 import { useContent } from "../content.js";
 
-const CYAN = "#22d3ee";
+const CYAN = "#86c2b2";
 const GRID = "rgba(255,255,255,0.06)";
 
 const tooltipStyle = {
-  background: "#0a0f1e",
-  border: "1px solid rgba(34,211,238,0.3)",
+  background: "#1b2027",
+  border: "1px solid rgba(255,255,255,0.1)",
   borderRadius: 8,
   color: "#e2e8f0",
   fontSize: 12,
@@ -29,10 +29,10 @@ export default function AutomationScale() {
   const t = ui.automation;
 
   return (
-    <section id="automacao" className="px-6 py-24">
+    <section id="automacao" className="px-6 py-24 border-t border-white/[0.05]">
       <div className="max-w-6xl mx-auto">
-        <p className="font-mono text-cyan-400 text-sm mb-2 tracking-widest">{t.eyebrow}</p>
-        <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">{t.heading}</h2>
+        <p className="font-mono text-accent-400 text-xs mb-3 tracking-[0.2em]">{t.eyebrow}</p>
+        <h2 className="text-3xl md:text-4xl font-semibold text-slate-100 mb-2">{t.heading}</h2>
         <p className="text-slate-400 max-w-2xl mb-10">{t.subheading}</p>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mb-10">
@@ -45,7 +45,7 @@ export default function AutomationScale() {
               transition={{ duration: 0.5, delay: i * 0.08 }}
               className="glass rounded-2xl p-5"
             >
-              <h3 className="text-2xl md:text-3xl font-bold text-cyan-400 text-glow">{s.value}</h3>
+              <h3 className="text-2xl md:text-3xl font-semibold text-accent-400 text-glow">{s.value}</h3>
               <p className="text-slate-400 text-xs mt-2">{s.label}</p>
             </motion.div>
           ))}
@@ -61,7 +61,7 @@ export default function AutomationScale() {
           >
             <div className="flex items-center justify-between mb-1">
               <h3 className="font-semibold text-white/90">{t.scrapersByCategory.title}</h3>
-              <span className="text-xs px-2 py-1 rounded-md bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+              <span className="text-xs px-2 py-1 rounded-md bg-accent-500/10 text-accent-400 border border-accent-500/20">
                 {t.scrapersByCategory.badge}
               </span>
             </div>
@@ -104,7 +104,7 @@ export default function AutomationScale() {
           >
             <div className="flex items-center justify-between mb-1">
               <h3 className="font-semibold text-white/90">{t.sseLoadTest.title}</h3>
-              <span className="text-xs px-2 py-1 rounded-md bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+              <span className="text-xs px-2 py-1 rounded-md bg-accent-500/10 text-accent-400 border border-accent-500/20">
                 {t.sseLoadTest.badge}
               </span>
             </div>

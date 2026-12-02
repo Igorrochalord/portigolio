@@ -12,10 +12,10 @@ import {
   Tooltip,
 } from "recharts";
 
-const CYAN = "#22d3ee";
+const CYAN = "#86c2b2";
 const tooltipStyle = {
-  background: "#0a0f1e",
-  border: "1px solid rgba(34,211,238,0.3)",
+  background: "#1b2027",
+  border: "1px solid rgba(255,255,255,0.1)",
   borderRadius: 8,
   color: "#e2e8f0",
   fontSize: 11,
@@ -32,7 +32,7 @@ export default function ProjectChart({ chart }) {
       <div className="h-20 relative">
         {chart.type === "donut" && (
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <span className="text-lg font-bold text-white">{chart.data[0].value}%</span>
+            <span className="text-lg font-semibold text-slate-100">{chart.data[0].value}%</span>
           </div>
         )}
         <ResponsiveContainer width="100%" height="100%">
